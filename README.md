@@ -4,7 +4,7 @@
 
 **数学推导 + 从零实现 + 可运行验证 —— 三位一体的强化学习学习库**
 
-*Rigorous math derivations, from-scratch code (numpy / PyTorch only), and honest reproducible experiments — from tabular methods all the way to RLHF and quant trading.*
+*Rigorous math derivations, from-scratch code (numpy / PyTorch only), and honest reproducible experiments — from tabular methods all the way to RLHF, agentic post-training, and quant trading.*
 
 [![CI](https://github.com/WonderfulClaire/rl-from-scratch/actions/workflows/ci.yml/badge.svg)](https://github.com/WonderfulClaire/rl-from-scratch/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -66,8 +66,8 @@ python 12_agentic_post_training/agentic_grpo_demo.py
 ### 🧪 真实可复现的实验验证
 仓库提供标准环境与自定义环境的实现和已保存曲线；当前保存文件主要是跨种子聚合数组，完整逐种子复核仍需要原始轨迹与运行配置。**失败案例也如实呈现**（如第 11 章 DQN 在测试段跑输买入持有，正是回测陷阱的活体演示）。
 
-### 📚 体系化的 11 章内容
-从 MDP 基础到 RLHF 对齐，从单智能体到多智能体，从离散控制到量化交易应用——不是零散算法堆砌，是一条完整的学习路径。
+### 📚 体系化的 12 章内容
+从 MDP 基础到 RLHF 与 Agentic Post-Training，从单智能体到多智能体，从离散控制到量化交易应用——不是零散算法堆砌，是一条完整的学习路径。
 
 ---
 
@@ -179,26 +179,26 @@ python tests/smoke_test.py                     # 秒级冒烟测试（表格章�
 
 ```
 rl-from-scratch/
-├── 01_mdp_bellman/          # MDP 与 Bellman 方程
-├── 02_dynamic_programming/  # 动态规划
-├── 03_monte_carlo_td/       # 蒙特卡洛与时序差分
-├── 04_sarsa_qlearning/      # SARSA 与 Q-Learning
-├── 05_dqn_family/           # DQN 家族（Double / Dueling / PER）
-├── 06_policy_gradient/      # 策略梯度（REINFORCE / A2C）
-├── 07_trpo_ppo/             # TRPO 与 PPO
-├── 08_continuous_control/   # 连续控制（DDPG / TD3 / SAC）
-├── 09_multi_agent/          # 多智能体 RL（IPPO / MAPPO）
-├── 10_rlhf_dpo_grpo/        # RLHF / DPO / GRPO
-├── 11_rl_for_trading/       # RL 与量化交易
+├── 01_mdp_bellman/           # MDP 与 Bellman 方程
+├── 02_dynamic_programming/   # 动态规划
+├── 03_monte_carlo_td/        # 蒙特卡洛与时序差分
+├── 04_sarsa_qlearning/       # SARSA 与 Q-Learning
+├── 05_dqn_family/            # DQN 家族（Double / Dueling / PER）
+├── 06_policy_gradient/       # 策略梯度（REINFORCE / A2C）
+├── 07_trpo_ppo/              # TRPO 与 PPO
+├── 08_continuous_control/    # 连续控制（DDPG / TD3 / SAC）
+├── 09_multi_agent/           # 多智能体 RL（IPPO / MAPPO）
+├── 10_rlhf_dpo_grpo/         # RLHF / DPO / GRPO
+├── 11_rl_for_trading/        # RL 与量化交易
 ├── 12_agentic_post_training/ # Verifier / reward hacking / harness generalization
-├── results/                 # 真实实验结果与曲线图
-├── tests/                   # 冒烟测试
-├── tools/                   # 基准测试工具
-├── papers.md                # 逐章论文精读清单
-├── notation.md              # 统一符号约定表
-├── requirements.txt         # 依赖清单
-├── CONTRIBUTING.md          # 贡献指南
-└── README.md                # 你正在看的文件
+├── results/                  # 真实实验结果与曲线图
+├── tests/                    # 冒烟测试
+├── tools/                    # 基准测试工具
+├── papers.md                 # 逐章论文精读清单
+├── notation.md               # 统一符号约定表
+├── requirements.txt          # 依赖清单
+├── CONTRIBUTING.md           # 贡献指南
+└── README.md                 # 你正在看的文件
 ```
 
 ---

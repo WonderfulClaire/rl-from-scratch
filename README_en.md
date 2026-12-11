@@ -4,7 +4,7 @@
 
 **Math Derivations + From-Scratch Implementations + Reproducible Experiments — All in One**
 
-*From tabular methods all the way to RLHF and algorithmic trading, using numpy / PyTorch only.*
+*From tabular methods all the way to RLHF, agentic post-training, and algorithmic trading, using numpy / PyTorch only.*
 
 [![CI](https://github.com/WonderfulClaire/rl-from-scratch/actions/workflows/ci.yml/badge.svg)](https://github.com/WonderfulClaire/rl-from-scratch/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -21,6 +21,8 @@
 
 ## Post-training: from environment RL to language models
 
+[Chapter 12 (Chinese)](12_agentic_post_training/README.md) extends Chapter 10's optimization objectives into tool-using agent environments: why verifier isolation precedes algorithm choice, how reward hacking emerges, why the harness is part of the training distribution, and how verified trajectories feed SFT → RL.
+
 [Chapter 10 (Chinese)](10_rlhf_dpo_grpo/README.md) connects token-level MDPs, PPO/GAE, GRPO, KL sampling assumptions, reward design and DPO. It includes a computation diagram, worked examples and an explicit audit of the existing toy implementation.
 
 ```bash
@@ -28,6 +30,14 @@ python 10_rlhf_dpo_grpo/mechanism_demo.py
 ```
 
 This dependency-free numerical demo checks clipping gradients, equal-reward groups, KL estimation and finite-sample baselines. It does not train a model.
+
+Chapter 12 adds a direct agentic RL counterexample:
+
+```bash
+python 12_agentic_post_training/agentic_grpo_demo.py
+```
+
+Under a naive public-test reward, the exact same GRPO-style policy update reinforces both the true fix and two exploit strategies; switching to a secure verifier concentrates probability mass on the genuinely correct policy, connecting **reward hacking → advantage → policy update** in one runnable chain.
 
 ---
 
@@ -41,7 +51,7 @@ Most RL learning materials fall into two extremes:
 
 This repository ties three things together: derivations, learning implementations, and experiment records; validation scope should be checked for each chapter.
 
-11 chapters covering the full spectrum of modern reinforcement learning — from tabular methods to RLHF and algorithmic trading.
+12 chapters covering the full spectrum of modern reinforcement learning — from tabular methods to RLHF, agentic post-training, and algorithmic trading.
 
 ---
 
@@ -56,8 +66,8 @@ Tabular methods in pure NumPy; deep RL with only basic PyTorch operators — **n
 ### 🧪 Honest, Reproducible Experiments
 The repository includes standard and custom environments; saved benchmark files contain aggregate curves rather than complete per-seed trajectories. Learning curves come from **real runs with fixed seeds**. **Failure cases are reported honestly too** — e.g. in Chapter 11 the DQN trader underperforms buy-and-hold on the test split, a live demonstration of the backtest-overfitting trap.
 
-### 📚 Structured 11-Chapter Curriculum
-From MDP fundamentals to RLHF alignment, from single-agent to multi-agent, from discrete control to quantitative trading — not a random collection of algorithms, but a **complete learning path**.
+### 📚 Structured 12-Chapter Curriculum
+From MDP fundamentals to RLHF alignment and agentic post-training, from single-agent to multi-agent, from discrete control to quantitative trading — not a random collection of algorithms, but a **complete learning path**.
 
 ---
 
@@ -93,6 +103,7 @@ From MDP fundamentals to RLHF alignment, from single-agent to multi-agent, from 
 | [09](09_multi_agent/) | Multi-Agent RL | Stochastic games, non-stationarity, CTDE paradigm, IPPO / MAPPO | Cooperative matrix game + multi-agent grid |
 | [10](10_rlhf_dpo_grpo/) | RL in the LLM Era: RLHF / DPO / GRPO | Bradley-Terry model, closed-form optimal policy under KL constraint, full DPO derivation, GRPO group baseline | Toy character-level language model |
 | [11](11_rl_for_trading/) | RL for Trading | Trading MDP modeling, position management, cost-aware reward design, backtest pitfalls | Custom trading environment (synthetic-style data) |
+| [12](12_agentic_post_training/) | Agentic Post-Training | Verifiable reward, reward hacking, harness generalization, trajectory → SFT → RL | Deterministic toy agent environment |
 
 ---
 
@@ -114,11 +125,18 @@ From MDP fundamentals to RLHF alignment, from single-agent to multi-agent, from 
 
 *Saved curves for three continuous-control implementations; any comparison is specific to this task and configuration.*
 
+### Multi-Agent (Chapter 09): MAPPO vs IPPO
+
+![MAPPO vs IPPO learning curves](results/mappo_gridworld_curves.png)
+
+*Aggregate MAPPO and IPPO curves on the Rendezvous gridworld; not a cross-task ranking.*
+
 Reproduce:
 
 ```bash
 python tools/benchmark.py --suite cartpole --seeds 3
 python tools/benchmark.py --suite pendulum --seeds 3
+python tools/mappo_curve.py --seeds 3 --iters 200
 ```
 
 ---
@@ -161,25 +179,26 @@ All demos are validated on **CPU** (finish in minutes) — no GPU required.
 
 ```
 rl-from-scratch/
-├── 01_mdp_bellman/          # MDP & Bellman Equations
-├── 02_dynamic_programming/  # Dynamic Programming
-├── 03_monte_carlo_td/       # Monte Carlo & Temporal Difference
-├── 04_sarsa_qlearning/      # SARSA & Q-Learning
-├── 05_dqn_family/           # DQN Family (Double / Dueling / PER)
-├── 06_policy_gradient/      # Policy Gradient (REINFORCE / A2C)
-├── 07_trpo_ppo/             # TRPO & PPO
-├── 08_continuous_control/   # Continuous Control (DDPG / TD3 / SAC)
-├── 09_multi_agent/          # Multi-Agent RL (IPPO / MAPPO)
-├── 10_rlhf_dpo_grpo/        # RLHF / DPO / GRPO
-├── 11_rl_for_trading/       # RL for Algorithmic Trading
-├── results/                 # Real experiment results & plots
-├── tests/                   # Smoke tests
-├── tools/                   # Benchmark tooling
-├── papers.md                # Per-chapter paper reading list
-├── notation.md              # Unified notation conventions
-├── requirements.txt         # Dependencies
-├── CONTRIBUTING.md          # Contributing guidelines
-└── README_en.md             # This file
+├── 01_mdp_bellman/           # MDP & Bellman Equations
+├── 02_dynamic_programming/   # Dynamic Programming
+├── 03_monte_carlo_td/        # Monte Carlo & Temporal Difference
+├── 04_sarsa_qlearning/       # SARSA & Q-Learning
+├── 05_dqn_family/            # DQN Family (Double / Dueling / PER)
+├── 06_policy_gradient/       # Policy Gradient (REINFORCE / A2C)
+├── 07_trpo_ppo/              # TRPO & PPO
+├── 08_continuous_control/    # Continuous Control (DDPG / TD3 / SAC)
+├── 09_multi_agent/           # Multi-Agent RL (IPPO / MAPPO)
+├── 10_rlhf_dpo_grpo/         # RLHF / DPO / GRPO
+├── 11_rl_for_trading/        # RL for Algorithmic Trading
+├── 12_agentic_post_training/ # Verifier / reward hacking / harness generalization
+├── results/                  # Real experiment results & plots
+├── tests/                    # Smoke tests
+├── tools/                    # Benchmark tooling
+├── papers.md                 # Per-chapter paper reading list
+├── notation.md               # Unified notation conventions
+├── requirements.txt          # Dependencies
+├── CONTRIBUTING.md           # Contributing guidelines
+└── README_en.md              # This file
 ```
 
 ---
@@ -187,7 +206,7 @@ rl-from-scratch/
 ## 🛤️ Learning Path
 
 - **Beginner**: 01 → 02 → 03 → 04 → 05 → 06 → 07 covers the backbone of modern RL.
-- **For LLM / RLHF roles**: master the derivations in 06 & 07 (PPO is the heart of RLHF), then study 10.
+- **For LLM / RLHF / Agentic Training roles**: master the derivations in 06 & 07 (PPO is the heart of RLHF), then study 10 (PPO / GRPO / DPO) and 12 (Verifier / Reward Hacking / Harness).
 - **For quant trading**: build foundations with 01-05, then study 11, focusing on reward design and the backtest-pitfalls section.
 - **Just want the formulas**: each chapter's README derivation is self-contained.
 
