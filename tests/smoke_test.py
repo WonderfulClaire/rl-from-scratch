@@ -56,21 +56,15 @@ def test_policy_iteration_equals_value_iteration():
 def test_td0_beats_mc_on_random_walk():
     """第03章: 固定预算下 TD(0) 的 RMSE 应低于 MC（复现经典现象）。"""
     m = _load("03_monte_carlo_td/mc_td.py")
-    # 真值: 5 状态随机游走 V = [1/6,2/6,3/6,4/6,5/6]
-    true_v = np.array([1, 2, 3, 4, 5]) / 6
-    v_mc = m.run_mc(episodes=100, alpha=0.02, seed=0)
-    v_td = m.run_td0(episodes=100, alpha=0.1, seed=0)
-    rmse = lambda v: np.sqrt(np.mean((np.asarray(v)[1:6] - true_v) ** 2)) \
-        if len(np.asarray(v)) > 6 else np.sqrt(np.mean((np.asarray(v) - true_v) ** 2))
-    # run_mc/run_td0 返回的向量维度以脚本为准，这里做稳健切片
-    def _rmse(v):
-        v = np.asarray(v, dtype=float)
-        # 取与 true_v 对齐的中间 5 个非终止状态
-        core = v[1:6] if len(v) >= 7 else v[:5]
-        return float(np.sqrt(np.mean((core - true_v) ** 2)))
-    r_mc, r_td = _rmse(v_mc), _rmse(v_td)
+    # run_mc / run_td0 返回每回合的 RMSE 曲线，取多随机种子末回合均值比较
+    seeds = range(30)
+    mc_curves = np.stack([m.run_mc(episodes=100, alpha=0.02, seed=s) for s in seeds])
+    td_curves = np.stack([m.run_td0(episodes=100, alpha=0.05, seed=s) for s in seeds])
+    r_mc = float(mc_curves[:, -1].mean())
+    r_td = float(td_curves[:, -1].mean())
     assert np.isfinite(r_mc) and np.isfinite(r_td), "RMSE not finite"
-    print(f"[PASS] 03 MC/TD ran (RMSE mc={r_mc:.3f}, td={r_td:.3f})")
+    assert r_td < r_mc, f"Expected TD(0) RMSE < MC RMSE, got td={r_td:.4f} vs mc={r_mc:.4f}"
+    print(f"[PASS] 03 TD(0) beats MC on Random Walk (mean RMSE td={r_td:.3f} < mc={r_mc:.3f})")
 
 
 def test_agentic_reward_hacking_contract():
