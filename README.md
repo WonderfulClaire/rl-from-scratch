@@ -7,6 +7,7 @@
 *Rigorous math derivations, from-scratch code (numpy / PyTorch only), and honest reproducible experiments — from tabular methods all the way to RLHF, agentic post-training, and quant trading.*
 
 [![CI](https://github.com/WonderfulClaire/rl-from-scratch/actions/workflows/ci.yml/badge.svg)](https://github.com/WonderfulClaire/rl-from-scratch/actions/workflows/ci.yml)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/WonderfulClaire/rl-from-scratch/blob/main/notebooks/00_quickstart_tour.ipynb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c.svg)](https://pytorch.org/)
@@ -16,6 +17,9 @@
 **简体中文** · [English](README_en.md)
 
 [内容地图](#-内容地图) · [效果一览](#-效果一览real-runs) · [快速开始](#-快速开始) · [学习路线](#-学习路线建议) · [论文清单](papers.md) · [贡献](CONTRIBUTING.md)
+
+
+<img src="assets/rl-curriculum-map.svg" alt="RL From Scratch: 12 chapters from tabular MDP/TD and DQN to PPO/SAC, RLHF/GRPO, and Agentic Post-Training" width="100%" />
 
 </div>
 
