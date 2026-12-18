@@ -91,13 +91,33 @@ def test_agentic_grpo_optimizes_reward_contract():
     print("[PASS] 12 GRPO follows reward contract; secure verifier selects real fix")
 
 
+def test_post_training_zoo_contract():
+    """第10章: GRPO vs Dr.GRPO 偏差消除、DAPO Clip-Higher/动态采样、DPO vs OPD。"""
+    m = _load("10_rlhf_dpo_grpo/post_training_zoo.py")
+    res = m.run_all_checks()
+    assert res["grpo_vs_dr_grpo"]["dr_grpo_short_over_long_wrong_token_penalty_ratio"] == 1.0
+    assert res["dpo_vs_opd"]["opd_reverse_kl_to_teacher"] < 1e-3
+    print("[PASS] 10 post-training zoo (GRPO/Dr.GRPO/DAPO/DPO/OPD) verified")
+
+
+def test_agentic_multiturn_masking_and_credit():
+    """第12章: 多轮工具调用的 observation mask 隔离与步级信用分配优势。"""
+    m = _load("12_agentic_post_training/multiturn_credit_demo.py")
+    res = m.run_checks()
+    assert res["token_masking"]["masked_valid_tool_prob"] > 0.90
+    assert res["credit_assignment"]["step_credit_joint_success"] > res["credit_assignment"]["outcome_only_joint_success"]
+    print("[PASS] 12 multi-turn token masking & step-level credit assignment verified")
+
+
 def main():
     tests = [
         test_bellman_analytic_equals_iterative,
         test_policy_iteration_equals_value_iteration,
         test_td0_beats_mc_on_random_walk,
+        test_post_training_zoo_contract,
         test_agentic_reward_hacking_contract,
         test_agentic_grpo_optimizes_reward_contract,
+        test_agentic_multiturn_masking_and_credit,
     ]
     failed = 0
     for t in tests:

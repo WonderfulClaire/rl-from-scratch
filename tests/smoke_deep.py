@@ -64,6 +64,11 @@ def test_ppo():
     m.train(total_steps=4000, rollout_len=256, epochs=3, minibatch=64, seed=0)
 
 
+def test_trpo():
+    m = _load("07_trpo_ppo/trpo.py")
+    m.train(total_steps=2048, rollout_len=512, cg_iters=5, vf_iters=10, seed=0)
+
+
 def test_ddpg():
     m = _load("08_continuous_control/ddpg.py")
     m.train(total_steps=1500, start_steps=200, batch=64, seed=0)
@@ -101,6 +106,7 @@ def main():
         ("06 REINFORCE", test_reinforce),
         ("06 A2C", test_a2c),
         ("07 PPO", test_ppo),
+        ("07 TRPO (CG + FVP + Line Search)", test_trpo),
         ("08 DDPG", test_ddpg),
         ("08 SAC", test_sac),
         ("08 TD3", test_td3),

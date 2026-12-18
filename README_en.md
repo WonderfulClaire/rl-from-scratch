@@ -31,17 +31,19 @@
 
 ```bash
 python 10_rlhf_dpo_grpo/mechanism_demo.py
+python 10_rlhf_dpo_grpo/post_training_zoo.py
 ```
 
-This dependency-free numerical demo checks clipping gradients, equal-reward groups, KL estimation and finite-sample baselines. It does not train a model.
+Zero heavy dependencies; checks clipping gradients, equal-reward groups, KL estimation, finite-sample baselines, plus **GRPO vs. Dr.GRPO (length & std bias), DAPO (Clip-Higher + Dynamic Sampling), and On-Policy Distillation (OPD)**.
 
-Chapter 12 adds a direct agentic RL counterexample:
+Chapter 12 ships two runnable Agentic RL diagnostics:
 
 ```bash
 python 12_agentic_post_training/agentic_grpo_demo.py
+python 12_agentic_post_training/multiturn_credit_demo.py
 ```
 
-Under a naive public-test reward, the exact same GRPO-style policy update reinforces both the true fix and two exploit strategies; switching to a secure verifier concentrates probability mass on the genuinely correct policy, connecting **reward hacking → advantage → policy update** in one runnable chain.
+The first contrasts naive public-test rewards against a secure verifier under identical GRPO updates; the second quantifies **unmasked observation-token leakage** and **Outcome-Only vs. Step-Level credit assignment** in multi-turn tool-use trajectories.
 
 ---
 
@@ -97,7 +99,7 @@ From MDP fundamentals to RLHF alignment and agentic post-training, from single-a
 | Chapter | Topic | Core Mathematics | Environment |
 |:-------:|-------|------------------|-------------|
 | [06](06_policy_gradient/) | Policy Gradient: REINFORCE & A2C | Full policy gradient theorem proof, baseline invariance proof, GAE | CartPole-v1 |
-| [07](07_trpo_ppo/) | TRPO & PPO | Performance difference lemma, monotonic improvement bound, trust region & natural gradient, PPO-clip lower bound | CartPole-v1 |
+| [07](07_trpo_ppo/) | TRPO & PPO | Performance difference lemma, Hessian-free FVP + Conjugate Gradient + KL line search (`trpo.py`), PPO-clip (`ppo.py`) | CartPole-v1 |
 | [08](08_continuous_control/) | Continuous Control: DDPG / TD3 / SAC | Deterministic policy gradient theorem, TD3's three tricks, maximum-entropy RL & soft Bellman equation, reparameterization | Pendulum-v1 |
 
 ### Part IV: Frontiers & Applications
@@ -105,7 +107,7 @@ From MDP fundamentals to RLHF alignment and agentic post-training, from single-a
 | Chapter | Topic | Core Mathematics | Environment |
 |:-------:|-------|------------------|-------------|
 | [09](09_multi_agent/) | Multi-Agent RL | Stochastic games, non-stationarity, CTDE paradigm, IPPO / MAPPO | Cooperative matrix game + multi-agent grid |
-| [10](10_rlhf_dpo_grpo/) | RL in the LLM Era: RLHF / DPO / GRPO | Bradley-Terry model, closed-form optimal policy under KL constraint, full DPO derivation, GRPO group baseline | Toy character-level language model |
+| [10](10_rlhf_dpo_grpo/) | LLM Post-Training: RLHF / DPO / GRPO / Dr.GRPO / DAPO / OPD | Bradley-Terry, closed-form KL optimum, DPO, GRPO vs. Dr.GRPO, DAPO Clip-Higher & OPD | Toy LM + numerical zoo |
 | [11](11_rl_for_trading/) | RL for Trading | Trading MDP modeling, position management, cost-aware reward design, backtest pitfalls | Custom trading environment (synthetic-style data) |
 | [12](12_agentic_post_training/) | Agentic Post-Training | Verifiable reward, reward hacking, harness generalization, trajectory → SFT → RL | Deterministic toy agent environment |
 

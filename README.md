@@ -31,17 +31,19 @@
 
 ```bash
 python 10_rlhf_dpo_grpo/mechanism_demo.py
+python 10_rlhf_dpo_grpo/post_training_zoo.py
 ```
 
-无需额外依赖；检查裁剪梯度、同分组、KL 估计和有限样本基线，不训练模型。
+无需额外依赖；检查裁剪梯度、同分组、KL 估计、有限样本基线，以及 **GRPO vs Dr.GRPO（长度与标准差偏差）、DAPO（Clip-Higher + Dynamic Sampling）与 On-Policy Distillation（OPD）** 机制对照，不训练模型。
 
-第 12 章新增一个更直接的 Agentic RL 反例：
+第 12 章新增两个 Agentic RL 反例与多轮信用分配实验：
 
 ```bash
 python 12_agentic_post_training/agentic_grpo_demo.py
+python 12_agentic_post_training/multiturn_credit_demo.py
 ```
 
-同样的 GRPO-style policy update，在 naive public reward 下会同时强化“正确修复”和两种 exploit；换成 secure verifier reward 后才会把概率质量集中到真正正确的策略。这个实验把 **reward hacking → advantage → policy update** 连成一条可运行链。
+前者展示 naive public reward vs secure verifier 如何把同一个 GRPO 更新引向截然相反的策略；后者量化多轮 tool-use 中 **忘记屏蔽 tool observation token 导致的环境词泄漏**，以及 **Outcome-Only vs Step-Level 信用分配** 的收敛差异。
 
 ---
 
@@ -97,7 +99,7 @@ python 12_agentic_post_training/agentic_grpo_demo.py
 | 章节 | 主题 | 核心数学 | 环境 |
 |:---:|---|---|---|
 | [06](06_policy_gradient/) | 策略梯度：REINFORCE 与 A2C | 策略梯度定理完整证明、基线不改变期望的证明、GAE | CartPole-v1 |
-| [07](07_trpo_ppo/) | TRPO 与 PPO | 性能差引理、单调改进下界、信赖域与自然梯度、PPO-clip 的下界性质 | CartPole-v1 |
+| [07](07_trpo_ppo/) | TRPO 与 PPO | 性能差引理、自然梯度 FVP + 共轭梯度 + KL 回溯线搜索 (`trpo.py`)、PPO-clip (`ppo.py`) | CartPole-v1 |
 | [08](08_continuous_control/) | 连续控制：DDPG / TD3 / SAC | 确定性策略梯度定理、TD3 三板斧、最大熵 RL 与软贝尔曼方程、重参数化技巧 | Pendulum-v1 |
 
 ### 第四部分：前沿与应用
@@ -105,7 +107,7 @@ python 12_agentic_post_training/agentic_grpo_demo.py
 | 章节 | 主题 | 核心数学 | 环境 |
 |:---:|---|---|---|
 | [09](09_multi_agent/) | 多智能体 RL | 随机博弈、非平稳性问题、CTDE 范式、IPPO / MAPPO | 合作矩阵博弈 + 多智能体网格 |
-| [10](10_rlhf_dpo_grpo/) | LLM 时代的 RL：RLHF / DPO / GRPO | Bradley-Terry 模型、KL 约束下最优策略闭式解、DPO 完整推导、GRPO 组内基线 | 玩具语言模型（字符级） |
+| [10](10_rlhf_dpo_grpo/) | LLM 时代的 RL：RLHF / DPO / GRPO / Dr.GRPO / DAPO / OPD | Bradley-Terry、KL 闭式解、DPO、GRPO vs Dr.GRPO、DAPO Clip-Higher 与 OPD | 玩具语言模型 + 数值机制库 |
 | [11](11_rl_for_trading/) | RL 与量化交易 | 交易 MDP 建模、仓位管理、含交易成本的奖励设计、回测陷阱 | 自实现交易环境（合成风格数据） |
 | [12](12_agentic_post_training/) | Agentic Post-Training | Verifiable reward、reward hacking、harness generalization、trajectory→SFT→RL | 确定性 toy agent environment |
 
