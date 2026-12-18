@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="440" viewBox="0 0 1440 440" role="img" aria-labelledby="title desc">
+  <title id="title">RL From Scratch</title>
+  <desc id="desc">12 chapters: mathematical derivations, NumPy/PyTorch implementations, and reproducible experiments</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#111d33"/><stop offset="1" stop-color="#0b1425"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#6be4d0"/><stop offset="1" stop-color="#b49aff"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#b5c5e0" stroke-opacity=".045"/></pattern>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1L6 4L1 7" fill="none" stroke="#6e86ab" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1438" height="438" rx="26" fill="url(#background)" stroke="#2b3d59"/>
+  <rect x="760" y="2" width="678" height="436" rx="25" fill="url(#grid)"/>
+  <path d="M42 40H98" stroke="url(#accent)" stroke-width="3" stroke-linecap="round"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+    <text x="114" y="45" fill="#91a8c6" font-size="14" font-weight="600" letter-spacing="2.4">REINFORCEMENT LEARNING CURRICULUM</text>
+    <text x="40" y="116" fill="#f3f7ff" font-size="60" font-weight="700" letter-spacing="-1.4">RL <tspan fill="#71e0cf">From Scratch</tspan></text>
+    <text x="42" y="152" fill="#a7bbd6" font-size="21">12 chapters: mathematical derivations, NumPy/PyTorch implementations, and reproducible experiments</text>
+    <text x="1396" y="76" text-anchor="end" fill="#778eaf" font-size="14" letter-spacing="1.8">DERIVE  /  CODE  /  VERIFY</text>
+  </g>
+  <path d="M364 278H383" fill="none" stroke="#6e86ab" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M710 278H729" fill="none" stroke="#6e86ab" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M1056 278H1075" fill="none" stroke="#6e86ab" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="42" y="192" width="318" height="172" rx="18" fill="#122637" stroke="#3c756f" stroke-width="1.3"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+    <text x="64" y="226" fill="#86d9ca" font-size="13" font-weight="650" letter-spacing="1.6">CH 01–04 · TABULAR</text>
+    <text x="64" y="270" fill="#ecfaf7" font-size="30" font-weight="700">MDP &amp; TD</text>
+    <line x1="64" y1="290" x2="338" y2="290" stroke="#3c756f" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="64" y="318" fill="#9dbdbb" font-size="15">Bellman · Dynamic Programming</text>
+    <text x="64" y="342" fill="#9dbdbb" font-size="15" opacity="0.88">Monte Carlo · SARSA · Q-Learning</text>
+  </g>
+  <rect x="388" y="192" width="318" height="172" rx="18" fill="#15233d" stroke="#45648f" stroke-width="1.3"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+    <text x="410" y="226" fill="#8cbef5" font-size="13" font-weight="650" letter-spacing="1.6">CH 05 · VALUE</text>
+    <text x="410" y="270" fill="#edf5ff" font-size="30" font-weight="700">Deep DQN</text>
+    <line x1="410" y1="290" x2="684" y2="290" stroke="#45648f" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="410" y="318" fill="#9db4d0" font-size="15">Target Network · Double DQN</text>
+    <text x="410" y="342" fill="#9db4d0" font-size="15" opacity="0.88">Dueling Architecture · PER</text>
+  </g>
+  <rect x="734" y="192" width="318" height="172" rx="18" fill="#1b213b" stroke="#6c5d95" stroke-width="1.3"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+    <text x="756" y="226" fill="#b9a5f1" font-size="13" font-weight="650" letter-spacing="1.6">CH 06–08 · POLICY</text>
+    <text x="756" y="270" fill="#f1edff" font-size="30" font-weight="700">PPO &amp; SAC</text>
+    <line x1="756" y1="290" x2="1030" y2="290" stroke="#6c5d95" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="756" y="318" fill="#b1a8d0" font-size="15">REINFORCE · GAE · TRPO</text>
+    <text x="756" y="342" fill="#b1a8d0" font-size="15" opacity="0.88">PPO-Clip · DDPG · TD3 · SAC</text>
+  </g>
+  <rect x="1080" y="192" width="318" height="172" rx="18" fill="#1b2337" stroke="#537a8c" stroke-width="1.3"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif">
+    <text x="1102" y="226" fill="#71e0cf" font-size="13" font-weight="650" letter-spacing="1.6">CH 09–12 · FRONTIER</text>
+    <text x="1102" y="270" fill="#f0fbfa" font-size="30" font-weight="700">RLHF &amp; Agent</text>
+    <line x1="1102" y1="290" x2="1376" y2="290" stroke="#537a8c" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="1102" y="318" fill="#a3c0c9" font-size="15">MAPPO · Bradley-Terry · DPO</text>
+    <text x="1102" y="342" fill="#a3c0c9" font-size="15" opacity="0.88">GRPO · Verifiers · Reward Hacking</text>
+  </g>
+  <text x="42" y="408" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" fill="#7c94b5" font-size="13" font-weight="600" letter-spacing="1.8">PURE NUMPY &amp; PYTORCH  ·  ZERO BLACK-BOX WRAPPERS  ·  COLAB QUICKSTART  ·  CI VERIFIED</text>
+</svg>
