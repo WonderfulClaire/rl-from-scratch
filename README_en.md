@@ -7,6 +7,7 @@
 *From tabular methods all the way to RLHF, agentic post-training, and algorithmic trading, using numpy / PyTorch only.*
 
 [![CI](https://github.com/WonderfulClaire/rl-from-scratch/actions/workflows/ci.yml/badge.svg)](https://github.com/WonderfulClaire/rl-from-scratch/actions/workflows/ci.yml)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/WonderfulClaire/rl-from-scratch/blob/main/notebooks/00_quickstart_tour.ipynb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-ee4c2c.svg)](https://pytorch.org/)
@@ -16,6 +17,9 @@
 [简体中文](README.md) · **English**
 
 [Roadmap](#-roadmap) · [Results](#-results-real-runs) · [Quick Start](#-quick-start) · [Learning Path](#-learning-path) · [Papers](papers.md) · [Contributing](CONTRIBUTING.md)
+
+
+<img src="assets/rl-curriculum-map.svg" alt="RL From Scratch: 12 chapters from tabular MDP/TD and DQN to PPO/SAC, RLHF/GRPO, and Agentic Post-Training" width="100%" />
 
 </div>
 
